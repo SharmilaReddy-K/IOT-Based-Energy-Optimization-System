@@ -5,21 +5,21 @@ This project presents an IoT-based energy optimization system for homes. It enab
 
 **Features**
 
-Automatic energy meter readings and bill generation
-Real-time monitoring of home appliances
-Fire safety using a buzzer alerts
-Temperature and humidity monitoring
-Remote control of appliances via IoT platform
+Automatic energy meter readings and bill generation.
+Real-time monitoring of home appliances.
+Fire safety using a buzzer alerts.
+Temperature and humidity monitoring.
+Remote control of appliances via IoT platform.
 
 **Components**
 
-Microcontroller: PIC16F877A
-Sensors: Voltage, Current, Temperature
-Display: 16×2 LCD
-Relay Module: 4-channel for appliance control
-Buzzer: For safety alerts
-Connectivity: ESP8266 Wi-Fi module
-Cloud: ThingSpeak for real-time data storage and visualization
+**Microcontroller:** PIC16F877A.
+**Sensors:** Voltage, Current, Temperature.
+**Display**: 16×2 LCD.
+**Relay Module:** 4-channel for appliance control.
+**Buzzer:** For safety alerts.
+**Connectivity:** ESP8266 Wi-Fi module.
+**Cloud:** ThingSpeak for real-time data storage and visualization.
 
 **How It Works**
 
