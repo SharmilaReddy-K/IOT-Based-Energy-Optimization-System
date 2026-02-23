@@ -1,0 +1,136 @@
+#include<pic.h>
+#include<stdio.h>
+
+__CONFIG(0x3f72);
+
+#define RS RE2
+#define RW RE1
+#define EN RE0
+#define DATA PORTD
+#define DATADIR TRISD
+
+void main()
+{
+unsigned int temp;
+   TRISA=0XFF;
+   TRISD=0X00;
+   PORTD=0X00;
+   TRISC0=0;
+   TRISC1=0;
+   TRISC2=0;
+  lcdinit();
+   Serial_init();
+  DelayMs(10);
+lcdcomd(0x80);
+lcd_puts("IOT BASED ENERGY");
+lcdcomd(0xc0);
+lcd_puts("METER APPLIANCES");
+DelayMs(3000);
+
+   lcdcomd(0x01);
+
+while(1)
+{
+
+ X = GetADC1();
+ Y = GetADC2();
+ Z = GetADC3();
+
+X = X * .24;
+c[0]=X/100;
+c[1]=((X%100)/10);
+c[2]=((X%100)%10);
+
+lcdcomd(0x80);
+lcd_puts("Tem:");
+lcdcomd(0x84);
+lcd_display(c[0]+0x30);
+lcdcomd(0x85);
+lcd_display(c[1]+0x30);
+lcdcomd(0x86);
+lcd_display(c[2]+0x30);
+DelayMs(100);
+ 
+if(X>40)
+{
+lcdcomd(0xc0);
+lcd_puts("      Alert     ");
+ printf("---!!! CAUTION!!! Abnormal raise in temperature due to fire in room!!!%u\n\r",X);
+RC0=0;
+
+RC0=1;
+DelayMs(1000); 
+
+lcdcomd(0xc0);
+lcd_puts("                ");
+
+}
+else
+{
+RC0=1;
+}
+
+Y = Y * 3.9;
+d[0]=Y/100;
+d[1]=((Y%100)/10);
+d[2]=((Y%100)%10);
+
+lcdcomd(0x88);
+lcd_puts("Volt:");
+lcdcomd(0x8D);
+lcd_display(d[0]+0x30);
+lcdcomd(0x8E);
+lcd_display(d[1]+0x30);
+lcdcomd(0x8F);
+lcd_display(d[2]+0x30);
+DelayMs(100);
+ 	printf("---Voltage: %u\n\r",Y);
+DelayMs(3000);
+
+Z = Z * 50;
+m[0]=Z/100;
+m[1]=((Z%100)/10);
+m[2]=((Z%100)%10);
+
+lcdcomd(0xC0);
+lcd_puts("Curr:");
+lcdcomd(0xC5);
+lcd_display(m[0]+0x30);
+lcdcomd(0xC6);
+lcd_display(m[1]+0x30);
+lcdcomd(0xC7);
+lcd_display(m[2]+0x30);
+DelayMs(100);
+ 	printf("---Current: %u\n\r",Z);
+DelayMs(3000);
+
+ if(RB0==0)
+{
+        RC0=0;
+DelayMs(200); 
+RC0=1;
+        
+DelayMs(5);
+
+RC1=1;
+
+DelayMs(3000); 
+
+DelayMs(100);
+
+lcdcomd(0x80);
+lcd_puts("                ");
+lcdcomd(0xc0);
+lcd_puts("                ");
+
+}
+
+else
+{
+RC0=1;
+RC1=0;
+} 
+
+}
+}
+
